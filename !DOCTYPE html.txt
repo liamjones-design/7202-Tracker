@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EBS Style Plumbing Tracker</title>
+
+<style>
+body { font-family: Arial; }
+table { border-collapse: collapse; font-size: 12px; }
+th, td { border: 1px solid #ccc; padding: 5px; text-align: center; }
+th { background: #ddd; }
+td input { width: 100%; border: none; }
+.pass { background: #b6f2b6; }
+.fail { background: #f5b3b3; }
+</style>
+
+</head>
+
+<body>
+
+<h2>EBS Style Plumbing Markbook (7202)</h2>
+
+<button onclick="addRow()">Add Student</button>
+
+<table id="markbook">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Status</th>
+
+<th colspan="1">101</th>
+<th colspan="1">102</th>
+<th colspan="1">103</th>
+
+<th colspan="3">104</th>
+<th colspan="4">108</th>
+<th colspan="4">109</th>
+<th colspan="3">110</th>
+<th colspan="3">111</th>
+<th colspan="5">112</th>
+
+<th colspan="1">113</th>
+
+<th>SA</th>
+<th>SF</th>
+<th>Predicted</th>
+</tr>
+
+<tr>
+<th></th>
+<th></th>
+
+<th>T1</th>
+<th>T1</th>
+<th>T1</th>
+
+<th>T1</th><th>T2</th><th>T3</th>
+<th>T1</th><th>T2</th><th>T3</th><th>T4</th>
+<th>T1</th><th>T2</th><th>T3</th><th>T4</th>
+<th>T1</th><th>T2</th><th>T3</th>
+<th>T1</th><th>T2</th><th>T3</th>
+<th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th>
+
+<th>T1</th>
+
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+
+<tbody id="body"></tbody>
+
+</table>
+
+<script>
+
+function toggle(cell) {
+    if (cell.innerHTML === "") {
+        cell.innerHTML = "✔";
+        cell.className = "pass";
+    } else if (cell.innerHTML === "✔") {
+        cell.innerHTML = "✖";
+        cell.className = "fail";
+    } else {
+        cell.innerHTML = "";
+        cell.className = "";
+    }
+}
+
+function addRow() {
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+    <td><input></td>
+    <td><select>
+        <option>Active</option>
+        <option>Withdrawn</option>
+    </select></td>
+
+    ${generateCells(1)}  <!-- 101 -->
+    ${generateCells(1)}  <!-- 102 -->
+    ${generateCells(1)}  <!-- 103 -->
+
+    ${generateCells(3)}  <!-- 104 -->
+    ${generateCells(4)}  <!-- 108 -->
+    ${generateCells(4)}  <!-- 109 -->
+    ${generateCells(3)}  <!-- 110 -->
+    ${generateCells(3)}  <!-- 111 -->
+    ${generateCells(5)}  <!-- 112 -->
+
+    ${generateCells(1)}  <!-- 113 -->
+
+    <td><input></td>
+    <td><input></td>
+    <td><input></td>
+    `;
+
+    document.getElementById("body").appendChild(row);
+}
+
+function generateCells(n) {
+    let html = "";
+    for(let i = 0; i < n; i++) {
+        html += `<td onclick="toggle(this)"></td>`;
+    }
+    return html;
+}
+
+// Auto add first row
+addRow();
+
+</script>
+
+</body>
+</html>
